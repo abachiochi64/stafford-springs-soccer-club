@@ -1,0 +1,657 @@
+/* ==================================================
+   HOMEPAGE HERO
+   ================================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 34rem;
+  align-items: center;
+  overflow: hidden;
+  color: var(--color-white);
+  background-image:
+    url("../assets/images/homepage/hero-soccer.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+
+/* ==================================================
+   HERO OVERLAY
+   ================================================== */
+
+/*
+  The overlay darkens the background image so that
+  the text remains readable over different photos.
+*/
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(7 31 58 / 0.88) 0%,
+      rgb(7 31 58 / 0.68) 45%,
+      rgb(7 31 58 / 0.28) 100%
+    );
+}
+
+
+/* ==================================================
+   HERO CONTENT
+   ================================================== */
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  padding-block: var(--space-3xl);
+}
+
+.hero__text {
+  max-width: 42rem;
+}
+
+
+/* ==================================================
+   HERO TYPOGRAPHY
+   ================================================== */
+
+.hero__eyebrow {
+  margin-bottom: var(--space-sm);
+  color: rgb(255 255 255 / 0.85);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.hero__title {
+  max-width: 12ch;
+  margin-bottom: var(--space-md);
+  color: var(--color-white);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 0.98;
+}
+
+.hero__description {
+  max-width: 36rem;
+  margin-bottom: var(--space-xl);
+  color: rgb(255 255 255 / 0.9);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.7;
+}
+
+
+/* ==================================================
+   HERO ACTIONS
+   ================================================== */
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.hero__secondary-button {
+  color: var(--color-white);
+  border-color: var(--color-white);
+}
+
+.hero__secondary-button:hover {
+  color: var(--color-secondary);
+  background-color: var(--color-white);
+  border-color: var(--color-white);
+}
+
+/* ==================================================
+   UPCOMING EVENTS SECTION
+   ================================================== */
+
+.events-section {
+  background-color: var(--color-white);
+}
+
+
+/* ==================================================
+   EVENT CAROUSEL
+   ================================================== */
+
+.event-carousel {
+  position: relative;
+}
+
+.event-carousel__viewport {
+  overflow: hidden;
+  border-radius: var(--border-radius-lg);
+}
+
+.event-carousel__track {
+  display: flex;
+  transition: transform 400ms ease;
+}
+
+
+/* ==================================================
+   EVENT SLIDE
+   ================================================== */
+
+.event-slide {
+  display: grid;
+  flex: 0 0 100%;
+  grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 1fr);
+  min-height: 26rem;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+}
+
+.event-slide__media {
+  min-height: 100%;
+  background-color: var(--color-background);
+}
+
+.event-slide__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event-slide__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(
+    var(--space-xl),
+    5vw,
+    var(--space-3xl)
+  );
+}
+
+.event-slide__category {
+  margin-bottom: var(--space-sm);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.event-slide__title {
+  margin-bottom: var(--space-md);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.event-slide__meta {
+  display: grid;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+}
+
+.event-slide__description {
+  max-width: 36rem;
+  margin-bottom: var(--space-xl);
+  color: var(--color-text-light);
+  line-height: 1.7;
+}
+
+
+/* ==================================================
+   CAROUSEL CONTROLS
+   ================================================== */
+
+.event-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.event-carousel__button {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  font-size: 1.25rem;
+  background-color: var(--color-white);
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.event-carousel__button:hover {
+  color: var(--color-white);
+  background-color: var(--color-primary);
+}
+
+.event-carousel__button:active {
+  transform: scale(0.96);
+}
+
+.event-carousel__button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+
+/* ==================================================
+   CAROUSEL INDICATORS
+   ================================================== */
+
+.event-carousel__indicators {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.event-carousel__indicator {
+  width: 0.75rem;
+  height: 0.75rem;
+  padding: 0;
+  background-color: var(--color-border);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.event-carousel__indicator:hover {
+  background-color: var(--color-primary);
+}
+
+.event-carousel__indicator.is-active {
+  background-color: var(--color-primary);
+}
+
+.event-carousel__indicator:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* ==================================================
+   HOMEPAGE NEWS + FACEBOOK AREA
+   ================================================== */
+
+.home-updates {
+  background-color: var(--color-background);
+}
+
+.home-updates__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(18rem, 0.8fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+
+/* ==================================================
+   NEWS PANEL
+   ================================================== */
+
+.news-panel__list {
+  display: grid;
+  gap: var(--space-md);
+  max-height: 36rem;
+  padding-right: var(--space-sm);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+
+/* Gives the scrollbar some breathing room. */
+.news-panel__list::-webkit-scrollbar {
+  width: 0.65rem;
+}
+
+.news-panel__list::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: 999px;
+}
+
+
+/* ==================================================
+   NEWS CARD
+   ================================================== */
+
+.news-card {
+  border-left: 4px solid var(--color-primary);
+}
+
+.news-card__date {
+  display: block;
+  margin-bottom: var(--space-sm);
+  color: var(--color-text-light);
+  font-size: 0.825rem;
+}
+
+/* ==================================================
+   FACEBOOK PANEL
+   ================================================== */
+
+.facebook-panel {
+  overflow: hidden;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+
+/* ==================================================
+   FACEBOOK PANEL HEADER
+   ================================================== */
+
+.facebook-panel__header {
+  padding:
+    var(--space-xl)
+    var(--space-xl)
+    var(--space-lg);
+}
+
+
+/* ==================================================
+   FACEBOOK EMBED
+   ================================================== */
+
+.facebook-panel__embed {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 31.25rem;
+  overflow: hidden;
+  background-color: var(--color-background);
+}
+
+.facebook-panel__iframe {
+  display: block;
+  width: 100%;
+  max-width: 31.25rem;
+  min-height: 31.25rem;
+  border: 0;
+}
+
+
+/* ==================================================
+   FACEBOOK PANEL FOOTER
+   ================================================== */
+
+.facebook-panel__footer {
+  padding: var(--space-lg) var(--space-xl) var(--space-xl);
+}
+
+/* ==================================================
+   FIELD STATUS SECTION
+   ================================================== */
+
+.field-status-section {
+  background-color: var(--color-white);
+}
+
+.field-status-section__updated {
+  max-width: 26rem;
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: right;
+}
+
+
+/* ==================================================
+   FIELD STATUS PANEL
+   ================================================== */
+
+.field-status-panel {
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.field-status-panel__list {
+  display: grid;
+  max-height: 28rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+
+/* ==================================================
+   FIELD STATUS ITEM
+   ================================================== */
+
+.field-status-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-lg);
+  align-items: center;
+  padding: var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.field-status-item:last-child {
+  border-bottom: 0;
+}
+
+.field-status-item__content {
+  min-width: 0;
+}
+
+.field-status-item__name {
+  margin-bottom: var(--space-xs);
+  font-size: 1.05rem;
+}
+
+.field-status-item__message {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+
+/* ==================================================
+   FIELD STATUS BADGE
+   ================================================== */
+
+.field-status-item__badge {
+  display: inline-flex;
+  min-width: 6rem;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: 0.5rem 0.75rem;
+  color: var(--color-white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 999px;
+}
+
+.field-status-item__badge::before {
+  width: 0.55rem;
+  height: 0.55rem;
+  background-color: currentColor;
+  border-radius: 50%;
+  content: "";
+}
+
+
+/* OPEN */
+.field-status-item__badge--open {
+  background-color: var(--color-success);
+}
+
+
+/* CLOSED */
+.field-status-item__badge--closed {
+  background-color: var(--color-danger);
+}
+
+/* LIMITED */
+.field-status-item__badge--limited {
+  background-color: var(--color-warning);
+}
+
+/* ==================================================
+   SPONSORS SECTION
+   ================================================== */
+
+.sponsors-section {
+  background-color: var(--color-background);
+}
+
+.sponsors-section__description {
+  max-width: 30rem;
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: right;
+}
+
+
+/* ==================================================
+   SPONSOR GRID
+   ================================================== */
+
+.sponsors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+
+/* ==================================================
+   SPONSOR CARD
+   ================================================== */
+
+.sponsor-card {
+  min-width: 0;
+}
+
+.sponsor-card__link {
+  display: flex;
+  height: 100%;
+  min-height: 11rem;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl);
+  text-decoration: none;
+}
+
+.sponsor-card__link:hover {
+  text-decoration: none;
+}
+
+.sponsor-card__link:focus-visible {
+  border-radius: var(--border-radius-lg);
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.sponsor-card__logo {
+  width: 100%;
+  max-width: 13rem;
+  max-height: 6rem;
+  object-fit: contain;
+}
+
+/* ==================================================
+   ABOUT SSSC HOMEPAGE PREVIEW
+   ================================================== */
+
+.about-preview {
+  background-color: var(--color-white);
+}
+
+
+/* ==================================================
+   ABOUT PREVIEW LAYOUT
+   ================================================== */
+
+.about-preview__grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.05fr)
+    minmax(0, 1fr);
+  gap: clamp(
+    var(--space-xl),
+    5vw,
+    var(--space-3xl)
+  );
+  align-items: center;
+}
+
+
+/* ==================================================
+   ABOUT PREVIEW IMAGE
+   ================================================== */
+
+.about-preview__media {
+  min-height: 28rem;
+  overflow: hidden;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.about-preview__media img {
+  width: 100%;
+  height: 100%;
+  min-height: 28rem;
+  object-fit: cover;
+}
+
+
+/* ==================================================
+   ABOUT PREVIEW CONTENT
+   ================================================== */
+
+.about-preview__content {
+  max-width: 38rem;
+}
+
+.about-preview__title {
+  margin-bottom: var(--space-lg);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+.about-preview__lead {
+  margin-bottom: var(--space-lg);
+  color: var(--color-text);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.about-preview__description {
+  margin-bottom: var(--space-xl);
+  color: var(--color-text-light);
+  line-height: 1.7;
+}
+
+
+/* ==================================================
+   ABOUT PREVIEW ACTIONS
+   ================================================== */
+
+.about-preview__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+

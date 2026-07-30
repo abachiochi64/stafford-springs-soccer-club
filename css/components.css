@@ -1,0 +1,750 @@
+/* ==================================================
+   SITE HEADER
+   ================================================== */
+
+.site-header {
+  position: relative;
+  z-index: 1000;
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.site-header__inner {
+  display: flex;
+  min-height: 5.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+
+/* ==================================================
+   CLUB LOGO
+   ================================================== */
+
+.site-logo {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-secondary);
+  text-decoration: none;
+}
+
+.site-logo:hover {
+  text-decoration: none;
+}
+
+.site-logo:focus-visible {
+  border-radius: var(--border-radius-sm);
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.site-logo__image {
+  width: 4rem;
+  height: 4rem;
+  object-fit: contain;
+}
+
+.site-logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.site-logo__name {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.site-logo__subtitle {
+  margin-top: 0.2rem;
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+
+/* ==================================================
+   DESKTOP NAVIGATION
+   ================================================== */
+
+.primary-nav {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-lg);
+}
+
+.primary-nav__list {
+  display: flex;
+  align-items: stretch;
+}
+
+.primary-nav__item {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.primary-nav__link,
+.primary-nav__dropdown-button {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 0.65rem;
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.primary-nav__link:hover,
+.primary-nav__dropdown-button:hover {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.primary-nav__link:focus-visible,
+.primary-nav__dropdown-button:focus-visible {
+  border-radius: var(--border-radius-sm);
+  outline: 3px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.primary-nav__link--active {
+  color: var(--color-primary);
+}
+
+.primary-nav__link--active::after {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.35rem;
+  left: 0.65rem;
+  height: 0.2rem;
+  background-color: var(--color-primary);
+  border-radius: 999px;
+  content: "";
+}
+
+.primary-nav__link--registration {
+  color: var(--color-primary-dark);
+}
+
+/*
+  Highlights a dropdown category when one of its child pages
+  is currently being viewed.
+*/
+.primary-nav__dropdown-button--active {
+  color: var(--color-primary);
+}
+
+/*
+  Highlights the exact current link inside a dropdown.
+*/
+.dropdown-menu a[aria-current="page"] {
+  color: var(--color-primary);
+  font-weight: 700;
+  background-color: var(--color-background);
+}
+
+
+/* ==================================================
+   DROPDOWN ARROW
+   ================================================== */
+
+.primary-nav__dropdown-icon {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-0.15rem);
+  transition: transform var(--transition-fast);
+}
+
+.primary-nav__dropdown-button[aria-expanded="true"]
+  .primary-nav__dropdown-icon {
+  transform: rotate(225deg) translate(-0.1rem, -0.1rem);
+}
+
+
+/* ==================================================
+   DROPDOWN MENUS
+   ================================================== */
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% - 0.25rem);
+  left: 0;
+  display: none;
+  width: max-content;
+  min-width: 15rem;
+  max-width: 20rem;
+  padding-block: var(--space-xs);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 0.75rem 1rem;
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: normal;
+}
+
+.dropdown-menu a:hover {
+  color: var(--color-primary);
+  text-decoration: none;
+  background-color: var(--color-background);
+}
+
+.dropdown-menu a:focus-visible {
+  color: var(--color-primary);
+  background-color: var(--color-background);
+  outline: 3px solid var(--color-primary);
+  outline-offset: -3px;
+}
+
+/*
+  JavaScript adds .is-open when a dropdown button is activated.
+*/
+.primary-nav__item--dropdown.is-open > .dropdown-menu {
+  display: block;
+}
+
+/*
+  Hover is an extra convenience for devices that truly support hover.
+  The JavaScript click behavior remains available for touch and keyboard users.
+*/
+@media (hover: hover) and (pointer: fine) {
+  .primary-nav__item--dropdown:hover > .dropdown-menu {
+    display: block;
+  }
+}
+
+
+/* ==================================================
+   LOGIN AND REGISTER BUTTONS
+   ================================================== */
+
+.primary-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* ==================================================
+   BUTTONS
+   ================================================== */
+
+/*
+  Base button style.
+
+  This class can be used on both <a> and <button>
+  elements depending on the behavior required.
+*/
+.button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.1rem;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  background-color: transparent;
+  border: 2px solid transparent;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.button:hover {
+  text-decoration: none;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/*
+  Gives mouse users a subtle interaction without
+  making the button jump too dramatically.
+*/
+.button:active {
+  transform: translateY(1px);
+}
+
+
+/* PRIMARY BUTTON
+   Main calls to action such as registration.
+*/
+.button--primary {
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.button--primary:hover {
+  color: var(--color-white);
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+
+/* SECONDARY BUTTON
+   Lower-priority actions such as "Learn More".
+*/
+.button--secondary {
+  color: var(--color-primary);
+  background-color: transparent;
+  border-color: var(--color-primary);
+}
+
+.button--secondary:hover {
+  color: var(--color-white);
+  background-color: var(--color-primary);
+}
+
+
+/* TEXT BUTTON
+   Used when we want a lightweight action without
+   the visual weight of a filled or outlined button.
+*/
+.button--text {
+  min-height: auto;
+  padding: 0.25rem 0;
+  color: var(--color-primary);
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.button--text:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+.button--text:focus-visible {
+  border-radius: var(--border-radius-sm);
+}
+
+
+/* SMALL BUTTON
+   Useful for compact cards and secondary actions.
+*/
+.button--small {
+  min-height: 2.25rem;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.875rem;
+}
+
+
+/* FULL-WIDTH BUTTON
+   Useful inside narrow cards or on mobile layouts.
+*/
+.button--full {
+  width: 100%;
+}
+
+
+/* DISABLED BUTTONS
+   Applies to real disabled <button> elements.
+*/
+.button:disabled {
+  color: var(--color-text-light);
+  background-color: var(--color-border);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+  opacity: 0.7;
+  transform: none;
+}
+
+/* ==================================================
+   GENERAL CARD
+   ================================================== */
+
+/*
+  Base card container.
+
+  Individual card types can extend this later with
+  classes such as:
+  .news-card
+  .event-card
+  .program-card
+*/
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+
+/*
+  Only applies hover movement on devices that actually
+  support precise mouse-style hovering.
+*/
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+
+/* ==================================================
+   CARD MEDIA
+   ================================================== */
+
+.card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--color-background);
+}
+
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* ==================================================
+   CARD CONTENT
+   ================================================== */
+
+.card__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--space-lg);
+}
+
+.card__eyebrow {
+  margin-bottom: var(--space-xs);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.card__title {
+  margin-bottom: var(--space-sm);
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.card__description {
+  margin-bottom: var(--space-md);
+  color: var(--color-text-light);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+
+/* ==================================================
+   CARD META INFORMATION
+   ================================================== */
+
+.card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  margin-bottom: var(--space-md);
+  color: var(--color-text-light);
+  font-size: 0.825rem;
+}
+
+
+/* ==================================================
+   CARD FOOTER
+   ================================================== */
+
+.card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: auto;
+  padding-top: var(--space-sm);
+}
+
+/* ==================================================
+   CARD GRID
+   ================================================== */
+
+.card-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-lg);
+}
+
+/* Removes the normal card border and shadow when a
+   lighter visual treatment is appropriate. */
+.card--flat {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* ==================================================
+   MOBILE MENU BUTTON
+   ================================================== */
+
+.nav-toggle {
+  display: none;
+  width: 3rem;
+  height: 3rem;
+  padding: 0.65rem;
+  border: 0;
+  border-radius: var(--border-radius-md);
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.nav-toggle:hover {
+  background-color: var(--color-background);
+}
+
+.nav-toggle:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.nav-toggle__line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin-block: 0.3rem;
+  background-color: var(--color-secondary);
+  border-radius: 999px;
+  transition:
+    transform var(--transition-normal),
+    opacity var(--transition-normal);
+}
+
+/* Turn the three lines into an X when the menu is open. */
+.nav-toggle[aria-expanded="true"] .nav-toggle__line:nth-child(1) {
+  transform: translateY(0.5rem) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__line:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__line:nth-child(3) {
+  transform: translateY(-0.5rem) rotate(-45deg);
+}
+
+/* ==================================================
+   SECTION HEADER
+   ================================================== */
+
+.section-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.section-header__eyebrow {
+  margin-bottom: var(--space-xs);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.section-header__title {
+  margin-bottom: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+/* ==================================================
+   SITE FOOTER
+   ================================================== */
+
+.site-footer {
+  margin-top: auto;
+  color: var(--color-white);
+  background-color: var(--color-secondary);
+}
+
+
+/* ==================================================
+   MAIN FOOTER LAYOUT
+   ================================================== */
+
+.site-footer__main {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: var(--space-2xl);
+  padding-block: var(--space-3xl);
+}
+
+
+/* ==================================================
+   FOOTER BRAND
+   ================================================== */
+
+.site-footer__brand {
+  max-width: 22rem;
+}
+
+.site-footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-md);
+  color: var(--color-white);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.site-footer__logo:hover {
+  text-decoration: none;
+}
+
+.site-footer__logo:focus-visible {
+  border-radius: var(--border-radius-sm);
+  outline: 3px solid var(--color-white);
+  outline-offset: 4px;
+}
+
+.site-footer__logo img {
+  width: 4rem;
+  height: 4rem;
+  object-fit: contain;
+}
+
+.site-footer__description {
+  max-width: 20rem;
+  margin-top: var(--space-md);
+  margin-bottom: 0;
+  color: rgb(255 255 255 / 0.75);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+
+/* ==================================================
+   FOOTER SECTIONS
+   ================================================== */
+
+.site-footer__heading {
+  margin-bottom: var(--space-md);
+  color: var(--color-white);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.site-footer__links a {
+  color: rgb(255 255 255 / 0.75);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.site-footer__links a:hover {
+  color: var(--color-white);
+  text-decoration: underline;
+}
+
+.site-footer__links a:focus-visible {
+  color: var(--color-white);
+  border-radius: var(--border-radius-sm);
+  outline: 2px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+
+/* ==================================================
+   BOTTOM FOOTER
+   ================================================== */
+
+.site-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding-block: var(--space-lg);
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.site-footer__bottom p {
+  margin: 0;
+  color: rgb(255 255 255 / 0.7);
+  font-size: 0.8rem;
+}
+
+.site-footer__legal {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.site-footer__legal a {
+  color: rgb(255 255 255 / 0.7);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.site-footer__legal a:hover {
+  color: var(--color-white);
+  text-decoration: underline;
+}
+
+.site-footer__legal a:focus-visible {
+  color: var(--color-white);
+  border-radius: var(--border-radius-sm);
+  outline: 2px solid var(--color-white);
+  outline-offset: 3px;
+}
