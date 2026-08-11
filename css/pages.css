@@ -655,3 +655,394 @@
   gap: var(--space-md);
 }
 
+
+/* ==================================================
+   SECONDARY PAGE HERO
+   ================================================== */
+
+.page-hero {
+  background:
+    linear-gradient(
+      135deg,
+      var(--color-secondary),
+      var(--color-primary-dark)
+    );
+  color: var(--color-white);
+}
+
+.page-hero__inner {
+  padding-block: clamp(
+    var(--space-2xl),
+    7vw,
+    var(--space-3xl)
+  );
+}
+
+.page-hero__eyebrow {
+  margin-bottom: var(--space-sm);
+  color: rgb(255 255 255 / 0.8);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.page-hero__title {
+  max-width: 18ch;
+  margin-bottom: 0;
+  color: var(--color-white);
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 1.05;
+}
+
+
+/* ==================================================
+   BREADCRUMBS
+   ================================================== */
+
+.breadcrumbs {
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  padding-block: var(--space-md);
+}
+
+.breadcrumbs__item {
+  color: var(--color-text-light);
+  font-size: 0.875rem;
+}
+
+.breadcrumbs__item a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.breadcrumbs__item a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbs__item a:focus-visible {
+  border-radius: var(--border-radius-sm);
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.breadcrumbs__item[aria-current="page"] {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+
+/* ==================================================
+   LONG-FORM CONTENT PAGE
+   ================================================== */
+
+.content-page {
+  background-color: var(--color-white);
+}
+
+.content-page__inner {
+  width: min(100%, 52rem);
+  margin-inline: auto;
+}
+
+.content-page__lead {
+  margin-bottom: var(--space-2xl);
+  color: var(--color-text);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+
+/* ==================================================
+   CONTENT SECTIONS
+   ================================================== */
+
+.content-section {
+  padding-block: var(--space-xl);
+  border-top: 1px solid var(--color-border);
+}
+
+.content-section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.content-section__title {
+  margin-bottom: var(--space-lg);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.content-section__subheading {
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-md);
+  font-size: 1.2rem;
+}
+
+.content-section p {
+  margin-bottom: var(--space-md);
+  line-height: 1.75;
+}
+
+
+/* ==================================================
+   LONG-FORM LISTS
+   ================================================== */
+
+.content-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin-block: var(--space-md) var(--space-lg);
+  padding-left: 1.5rem;
+}
+
+.content-list--ordered {
+  list-style: decimal;
+}
+
+.content-list--unordered {
+  list-style: disc;
+}
+
+.content-list li {
+  padding-left: var(--space-xs);
+  line-height: 1.7;
+}
+
+.content-list .content-list {
+  margin-top: var(--space-sm);
+}
+
+.content-section__title + p {
+  color: var(--color-text-light);
+}
+
+
+/* ==================================================
+   TRAVEL UNIFORMS & APPAREL PAGE
+   ================================================== */
+
+.apparel-page {
+  background-color: var(--color-white);
+}
+
+.apparel-page__inner {
+  width: min(100%, 56rem);
+  margin-inline: auto;
+}
+
+
+/* ==================================================
+   UPDATE LABEL
+   ================================================== */
+
+.apparel-page__update {
+  display: inline-block;
+  margin-bottom: var(--space-xl);
+  padding: 0.45rem 0.75rem;
+  color: var(--color-primary-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+  background-color: var(--color-background);
+  border-left: 4px solid var(--color-primary);
+}
+
+
+/* ==================================================
+   CONTENT SECTIONS
+   ================================================== */
+
+.apparel-page__section {
+  margin-bottom: var(--space-2xl);
+}
+
+.apparel-page__title {
+  margin-bottom: var(--space-md);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.apparel-page__section p {
+  margin: 0;
+  color: var(--color-text);
+  line-height: 1.8;
+}
+
+.apparel-page__section a {
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
+}
+
+.apparel-page__section a:hover {
+  color: var(--color-primary-dark);
+}
+
+
+/* ==================================================
+   FANWEAR SHOP
+   ================================================== */
+
+.apparel-page__shop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.apparel-page__banner-link {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--border-radius-lg);
+}
+
+.apparel-page__banner-link:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.apparel-page__banner {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.apparel-page__shop-button {
+  min-width: 12rem;
+}
+
+.content-list--lower-alpha {
+  list-style: lower-alpha;
+}
+
+
+/* ==================================================
+   DEFINITION / ACTIVITY LIST
+   ================================================== */
+
+.activity-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.activity-list dt {
+  margin-top: var(--space-md);
+  color: var(--color-secondary);
+  font-weight: 700;
+}
+
+.activity-list dd {
+  margin: 0;
+  color: var(--color-text);
+  line-height: 1.7;
+}
+
+
+/* ==================================================
+   REGISTRATION INFO HUB
+   ================================================== */
+
+.registration-hub {
+  background-color: var(--color-white);
+}
+
+.registration-hub__intro {
+  width: min(100%, 44rem);
+  margin-bottom: var(--space-2xl);
+}
+
+.registration-hub__title {
+  margin-bottom: var(--space-md);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.registration-hub__description {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+
+/* ==================================================
+   REGISTRATION HUB GRID
+   ================================================== */
+
+.registration-hub__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+
+/* ==================================================
+   REGISTRATION HUB CARD
+   ================================================== */
+
+.registration-hub-card {
+  position: relative;
+}
+
+.registration-hub-card__icon {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  margin:
+    var(--space-lg)
+    var(--space-lg)
+    0;
+  color: var(--color-primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+  background-color: var(--color-background);
+  border-radius: 50%;
+}
+
+
+/* ==================================================
+   REGISTRATION CTA
+   ================================================== */
+
+.registration-cta {
+  background-color: var(--color-background);
+}
+
+.registration-cta__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2xl);
+  padding: var(--space-2xl);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.registration-cta__title {
+  margin-bottom: var(--space-sm);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.registration-cta__description {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--color-text-light);
+  line-height: 1.7;
+}
+
+.registration-cta__button {
+  flex-shrink: 0;
+}
+
+

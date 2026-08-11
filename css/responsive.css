@@ -403,3 +403,67 @@
     width: 100%;
   }
 }
+
+
+/* ==================================================
+   RESPONSIVE SECONDARY PAGES
+   ================================================== */
+
+@media (max-width: 600px) {
+  .page-hero__inner {
+    padding-block: var(--space-2xl);
+  }
+
+  .breadcrumbs__list {
+    gap: 0.35rem;
+  }
+
+  .content-page__lead {
+    font-size: 1rem;
+  }
+
+  .content-section {
+    padding-block: var(--space-lg);
+  }
+
+  .content-list {
+    padding-left: 1.25rem;
+  }
+}
+
+/* ==================================================
+   RESPONSIVE APPAREL PAGE
+   ================================================== */
+
+@media (max-width: 600px) {
+  .apparel-page__shop-button {
+    width: 100%;
+  }
+}
+
+
+/* ==================================================
+   RESPONSIVE REGISTRATION HUB
+   ================================================== */
+
+@media (max-width: 750px) {
+  .registration-hub__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .registration-cta__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .registration-cta__inner {
+    padding: var(--space-lg);
+  }
+
+  .registration-cta__button {
+    width: 100%;
+  }
+}
