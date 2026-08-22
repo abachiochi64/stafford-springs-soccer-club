@@ -1046,3 +1046,475 @@
 }
 
 
+/* ==================================================
+   NEWSLETTER PAGE
+   ================================================== */
+
+.newsletter-page {
+  background-color: var(--color-white);
+}
+
+
+/* ==================================================
+   NEWSLETTER INTRO
+   ================================================== */
+
+.newsletter-page__intro {
+  margin-bottom: var(--space-2xl);
+  text-align: center;
+}
+
+.newsletter-page__logo {
+  width: 7rem;
+  height: 7rem;
+  margin-inline: auto;
+  margin-bottom: var(--space-lg);
+  object-fit: contain;
+}
+
+.newsletter-page__greeting {
+  margin-bottom: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+
+/* ==================================================
+   CURRENT NEWSLETTER
+   ================================================== */
+
+.newsletter-current {
+  margin-bottom: var(--space-3xl);
+}
+
+.newsletter-current__header {
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.newsletter-current__label {
+  margin-bottom: var(--space-xs);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.newsletter-current__title {
+  margin-bottom: var(--space-xs);
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+}
+
+.newsletter-current__subtitle {
+  margin: 0;
+  color: var(--color-text-light);
+}
+
+.newsletter-current__body {
+  line-height: 1.8;
+}
+
+.newsletter-current__body p {
+  margin-bottom: var(--space-lg);
+}
+
+.newsletter-current__body h3 {
+  margin-top: var(--space-2xl);
+  margin-bottom: var(--space-md);
+  font-size: 1.15rem;
+}
+
+
+/* ==================================================
+   NEWSLETTER ARCHIVE
+   ================================================== */
+
+.newsletter-archive {
+  padding-top: var(--space-2xl);
+  border-top: 1px solid var(--color-border);
+}
+
+.newsletter-archive__header {
+  margin-bottom: var(--space-xl);
+}
+
+.newsletter-archive__title {
+  margin-bottom: var(--space-sm);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+.newsletter-archive__header > p:last-child {
+  margin-bottom: 0;
+  color: var(--color-text-light);
+}
+
+.newsletter-archive__content {
+  padding-top: var(--space-sm);
+}
+
+.newsletter-archive__content h3 {
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-sm);
+  font-size: 1rem;
+}
+
+.newsletter-archive__content p {
+  margin-bottom: var(--space-md);
+}
+
+
+/* ==================================================
+   STAFFORD RECREATION PAGE
+   ================================================== */
+
+.recreation-page {
+  background-color: var(--color-white);
+}
+
+
+/* ==================================================
+   RECREATION PAGE INTRO
+   ================================================== */
+
+.recreation-page__intro {
+  margin-bottom: var(--space-2xl);
+  text-align: center;
+}
+
+.recreation-page__image {
+  display: block;
+  width: min(100%, 32rem);
+  max-height: 18rem;
+  margin-inline: auto;
+  margin-bottom: var(--space-xl);
+  object-fit: cover;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.recreation-page__heading {
+  margin-bottom: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+
+/* ==================================================
+   RESOURCE LINKS
+   ================================================== */
+
+.resource-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resource-list a {
+  display: inline-block;
+  color: var(--color-primary);
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.resource-list a:hover {
+  color: var(--color-primary-dark);
+}
+
+.resource-list a:focus-visible {
+  border-radius: var(--border-radius-sm);
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.resource-list--compact {
+  gap: var(--space-xs);
+}
+
+
+/* ==================================================
+   CURRENT MEETINGS
+   ================================================== */
+
+.meeting-list {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.meeting-item {
+  padding: var(--space-lg);
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+}
+
+.meeting-item__title {
+  margin-bottom: var(--space-md);
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.meeting-item__status {
+  display: inline-block;
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  color: var(--color-danger);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background-color: var(--color-white);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+
+
+/* ==================================================
+   MEETING ARCHIVE
+   ================================================== */
+
+.recreation-archive {
+  margin-top: var(--space-xl);
+}
+
+
+/* ==================================================
+   TRAVEL TEAM SCHEDULE PAGE
+   ================================================== */
+
+.travel-schedule-page {
+  background-color: var(--color-white);
+}
+
+
+/* ==================================================
+   SCHEDULE INTRO
+   ================================================== */
+
+.travel-schedule-page__intro {
+  width: min(100%, 44rem);
+  margin-inline: auto;
+  margin-bottom: var(--space-2xl);
+  text-align: center;
+}
+
+.travel-schedule-page__heading {
+  margin-bottom: var(--space-md);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.travel-schedule-page__description {
+  margin: 0;
+  color: var(--color-text-light);
+  line-height: 1.7;
+}
+
+
+/* ==================================================
+   SCORE REPORTING
+   ================================================== */
+
+.score-reporting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2xl);
+  margin-bottom: var(--space-3xl);
+  padding: var(--space-xl);
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+}
+
+.score-reporting__title {
+  margin-bottom: var(--space-sm);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+}
+
+.score-reporting__description {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--color-text-light);
+  line-height: 1.6;
+}
+
+.score-reporting__button {
+  flex-shrink: 0;
+}
+
+
+/* ==================================================
+   TRAVEL SCHEDULE
+   ================================================== */
+
+.travel-schedule__header {
+  margin-bottom: var(--space-xl);
+}
+
+.travel-schedule__title {
+  margin-bottom: var(--space-sm);
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+}
+
+.travel-schedule__header > p:last-child {
+  margin: 0;
+  color: var(--color-text-light);
+}
+
+
+/* ==================================================
+   SCHEDULE TABLE
+   ================================================== */
+
+.travel-schedule__table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+}
+
+.travel-schedule__table-wrapper:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.travel-schedule__table {
+  width: 100%;
+  min-width: 48rem;
+  border-collapse: collapse;
+  background-color: var(--color-white);
+}
+
+.travel-schedule__table th,
+.travel-schedule__table td {
+  padding: var(--space-md) var(--space-lg);
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.travel-schedule__table th {
+  color: var(--color-white);
+  font-size: 0.85rem;
+  font-weight: 700;
+  background-color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+.travel-schedule__table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.travel-schedule__table tbody tr:nth-child(even) {
+  background-color: var(--color-background);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .travel-schedule__table tbody tr:hover {
+    background-color: rgb(0 0 0 / 0.04);
+  }
+}
+
+/* ==================================================
+   SSSC NEWS HUB
+   ================================================== */
+
+.news-hub {
+  background-color: var(--color-white);
+}
+
+.news-hub__intro {
+  width: min(100%, 44rem);
+  margin-bottom: var(--space-2xl);
+}
+
+.news-hub__title {
+  margin-bottom: var(--space-md);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.news-hub__description {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+
+/* ==================================================
+   NEWS HUB GRID
+   ================================================== */
+
+.news-hub__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+
+/* ==================================================
+   NEWS HUB CARD
+   ================================================== */
+
+.news-hub-card {
+  position: relative;
+}
+
+.news-hub-card__icon {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  margin:
+    var(--space-lg)
+    var(--space-lg)
+    0;
+  color: var(--color-primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+  background-color: var(--color-background);
+  border-radius: 50%;
+}
+
+
+/* ==================================================
+   NEWS HUB CTA
+   ================================================== */
+
+.news-hub-cta {
+  background-color: var(--color-background);
+}
+
+.news-hub-cta__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2xl);
+  padding: var(--space-2xl);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.news-hub-cta__title {
+  margin-bottom: var(--space-sm);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.news-hub-cta__description {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--color-text-light);
+  line-height: 1.7;
+}
+
+.news-hub-cta__button {
+  flex-shrink: 0;
+}
+
+

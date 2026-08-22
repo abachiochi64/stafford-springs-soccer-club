@@ -467,3 +467,53 @@
     width: 100%;
   }
 }
+
+
+/* ==================================================
+   RESPONSIVE TRAVEL TEAM SCHEDULE
+   ================================================== */
+
+@media (max-width: 700px) {
+  .score-reporting {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .score-reporting__button {
+    width: 100%;
+  }
+
+  .travel-schedule__table th,
+  .travel-schedule__table td {
+    padding: var(--space-sm) var(--space-md);
+  }
+}
+
+
+/* ==================================================
+   RESPONSIVE SSSC NEWS HUB
+   ================================================== */
+
+@media (max-width: 750px) {
+  .news-hub__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .news-hub-cta__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .news-hub-cta__inner {
+    padding: var(--space-lg);
+  }
+
+  .news-hub-cta__button {
+    width: 100%;
+  }
+}
+
+
