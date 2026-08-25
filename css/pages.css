@@ -2042,3 +2042,291 @@
 }
 
 
+/* ==================================================
+   HOW TO VOLUNTEER PAGE
+   ================================================== */
+
+.volunteer-page {
+  background-color: var(--color-white);
+}
+
+
+/* ==================================================
+   VOLUNTEER INTRO
+   ================================================== */
+
+.volunteer-page__intro {
+  margin-bottom: var(--space-xl);
+}
+
+.volunteer-page__title {
+  margin-bottom: var(--space-md);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.volunteer-page__intro > p:last-child {
+  margin: 0;
+  color: var(--color-text-light);
+  line-height: 1.7;
+}
+
+
+/* ==================================================
+   VOLUNTEER NOTE
+   ================================================== */
+
+.volunteer-note {
+  margin-block: var(--space-xl);
+  padding: var(--space-lg);
+  background-color: var(--color-background);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--border-radius-sm);
+}
+
+.volunteer-note p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+
+/* ==================================================
+   VOLUNTEER OPPORTUNITIES
+   ================================================== */
+
+.volunteer-opportunities {
+  margin-top: var(--space-3xl);
+  padding-top: var(--space-2xl);
+  border-top: 1px solid var(--color-border);
+}
+
+.volunteer-opportunities__header {
+  width: min(100%, 48rem);
+  margin-bottom: var(--space-2xl);
+}
+
+.volunteer-opportunities__title {
+  margin-bottom: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.volunteer-opportunities__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+
+/* ==================================================
+   VOLUNTEER ROLE
+   ================================================== */
+
+.volunteer-role {
+  padding: var(--space-xl);
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+}
+
+.volunteer-role__title {
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  font-size: 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.volunteer-role__content {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.volunteer-role__label {
+  margin-bottom: var(--space-xs);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.volunteer-role__content p:not(.volunteer-role__label) {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.volunteer-role .content-list {
+  margin-bottom: 0;
+}
+
+
+/* ==================================================
+   SSSC FANWEAR PAGE
+   ================================================== */
+
+.fanwear-page {
+  background-color: var(--color-white);
+}
+
+.fanwear-page__inner {
+  width: min(100%, 56rem);
+  margin-inline: auto;
+}
+
+.fanwear-page__intro {
+  margin-bottom: var(--space-2xl);
+  text-align: center;
+}
+
+.fanwear-page__title {
+  margin-bottom: var(--space-md);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.fanwear-page__intro p:last-child {
+  max-width: 44rem;
+  margin-inline: auto;
+  color: var(--color-text-light);
+  line-height: 1.7;
+}
+
+
+/* ==================================================
+   FANWEAR SHOP
+   ================================================== */
+
+.fanwear-page__shop {
+  overflow: hidden;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.fanwear-page__banner-link {
+  display: block;
+}
+
+.fanwear-page__banner-link:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: -3px;
+}
+
+.fanwear-page__banner {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fanwear-page__shop-content {
+  padding: var(--space-2xl);
+  text-align: center;
+}
+
+.fanwear-page__shop-content h2 {
+  margin-bottom: var(--space-sm);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.fanwear-page__shop-content p {
+  max-width: 36rem;
+  margin:
+    0
+    auto
+    var(--space-lg);
+  color: var(--color-text-light);
+  line-height: 1.7;
+}
+
+
+/* ==================================================
+   FALL REGISTRATION LANDING PAGE
+   ================================================== */
+
+.registration-landing {
+  background-color: var(--color-white);
+}
+
+.registration-landing__inner {
+  width: min(100%, 56rem);
+  margin-inline: auto;
+}
+
+
+/* ==================================================
+   REGISTRATION INTRO
+   ================================================== */
+
+.registration-landing__intro {
+  margin-bottom: var(--space-3xl);
+  text-align: center;
+}
+
+.registration-landing__club-logo {
+  display: block;
+  width: min(11rem, 45%);
+  height: auto;
+  margin-inline: auto;
+  margin-bottom: var(--space-xl);
+}
+
+.registration-landing__title {
+  margin-bottom: var(--space-md);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.registration-landing__intro > p:not(.section-header__eyebrow) {
+  max-width: 48rem;
+  margin:
+    0
+    auto
+    var(--space-xl);
+  color: var(--color-text);
+  line-height: 1.8;
+}
+
+
+/* ==================================================
+   PLAYMETRICS MOBILE APP
+   ================================================== */
+
+.registration-app {
+  display: grid;
+  grid-template-columns: minmax(9rem, 0.45fr) minmax(0, 1fr);
+  gap: var(--space-2xl);
+  align-items: center;
+  padding: var(--space-2xl);
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.registration-app__image-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.registration-app__logo {
+  display: block;
+  width: min(100%, 10rem);
+  height: auto;
+  border-radius: var(--border-radius-lg);
+}
+
+.registration-app__title {
+  margin-bottom: var(--space-md);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.registration-app__content > p:not(.section-header__eyebrow) {
+  margin-bottom: var(--space-lg);
+  color: var(--color-text-light);
+  line-height: 1.7;
+}
+
+.registration-app__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+

@@ -615,3 +615,70 @@
 }
 
 
+/* ==================================================
+   RESPONSIVE HOW TO VOLUNTEER
+   ================================================== */
+
+@media (max-width: 800px) {
+  .volunteer-opportunities__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .volunteer-role {
+    padding: var(--space-lg);
+  }
+}
+
+
+/* ==================================================
+   RESPONSIVE SSSC FANWEAR
+   ================================================== */
+
+@media (max-width: 480px) {
+  .fanwear-page__shop-content {
+    padding: var(--space-lg);
+  }
+
+  .fanwear-page__shop-content .button {
+    width: 100%;
+  }
+}
+
+
+/* ==================================================
+   RESPONSIVE FALL REGISTRATION PAGE
+   ================================================== */
+
+@media (max-width: 700px) {
+  .registration-app {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .registration-app__links {
+    justify-content: center;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .registration-app {
+    padding: var(--space-lg);
+  }
+
+  .registration-app__links {
+    flex-direction: column;
+  }
+
+  .registration-app__links .button {
+    width: 100%;
+  }
+
+  .registration-landing__intro > .button {
+    width: 100%;
+  }
+}
+

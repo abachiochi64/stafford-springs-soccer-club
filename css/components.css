@@ -867,3 +867,13 @@
 }
 
 
+/* Footer map */
+.footer__map {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  margin-top: var(--space-md);
+  border-radius: var(--border-radius-sm);
+}
+
