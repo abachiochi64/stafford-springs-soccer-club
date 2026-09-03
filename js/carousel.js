@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
             class="button button--secondary"
             href="${event.link}"
           >
-            Event Details
+            More Details
           </a>
         </div>
       </div>

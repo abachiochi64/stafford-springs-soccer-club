@@ -8,7 +8,7 @@ const newsItems = [
     dateTime: "2026-07-18",
     description:
       "Registration is now available for the upcoming fall soccer season.",
-    link: "#"
+    link: "./pages/registration-fall-2026.html"
   },
   {
     category: "Volunteers",
@@ -27,14 +27,5 @@ const newsItems = [
     description:
       "Updated travel team schedules are now available for players and families.",
     link: "./pages/news/travel-team-schedules.html"
-  },
-  {
-    category: "Club News",
-    title: "Summer Field Maintenance Update",
-    date: "July 2, 2026",
-    dateTime: "2026-07-02",
-    description:
-      "Several fields will undergo maintenance ahead of the upcoming fall season.",
-    link: "#"
   }
 ];

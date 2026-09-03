@@ -10,7 +10,7 @@ const events = [
     description:
       "Registration is available for the upcoming Stafford Springs Soccer Club fall season.",
     image: "./assets/images/events/fall-registration.jpg",
-    link: "#"
+    link: "./pages/registration-fall-2026.html"
   },
   {
     title: "Fall Season Kickoff",
@@ -21,7 +21,7 @@ const events = [
     description:
       "Join players, coaches, and families as we officially begin the new fall soccer season.",
     image: "./assets/images/events/season-kickoff.jpg",
-    link: "#"
+    link: "./pages/news/travel-team-schedules.html"
   },
   {
     title: "Volunteer Coach Meeting",
