@@ -1,0 +1,91 @@
+
+"use strict";
+
+const SANITY_PROJECT_ID = "ax4vaofv";
+const SANITY_DATASET = "production";
+const SANITY_API_VERSION = "2026-01-01";
+
+async function getSanityEvents() {
+  const query = `*[_type == "event"] | order(date asc) {
+    title,
+    category,
+    date,
+    time,
+    location,
+    description,
+    "image": image.asset->url,
+    link
+  }`;
+
+  const url = `https://${SANITY_PROJECT_ID}.api.sanity.io/v${SANITY_API_VERSION}/data/query/${SANITY_DATASET}?query=${encodeURIComponent(query)}`;
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`Sanity request failed: ${response.status}`);
+  }
+
+  const data = await response.json();
+
+  return data.result;
+}
+
+
+
+async function getSanityNews(limit = null) {
+  const query = `*[_type == "news"] | order(publishedAt desc, _createdAt desc)${limit ? `[0...${limit}]` : ""} {
+    title,
+    "slug": slug.current,
+    category,
+    publishedAt,
+    summary,
+    "image": image.asset->url,
+    "imageAlt": image.alt
+  }`;
+
+  const url = `https://${SANITY_PROJECT_ID}.api.sanity.io/v${SANITY_API_VERSION}/data/query/${SANITY_DATASET}?query=${encodeURIComponent(query)}`;
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`Sanity news request failed: ${response.status}`);
+  }
+
+  const data = await response.json();
+
+  return data.result;
+}
+
+
+
+async function getSanityArticle(slug) {
+  const query = `*[_type == "news" && slug.current == $slug][0] {
+    title,
+    "slug": slug.current,
+    category,
+    publishedAt,
+    summary,
+    "image": image.asset->url,
+    "imageAlt": image.alt,
+    body
+  }`;
+
+  const params = new URLSearchParams({
+    query: query,
+    $slug: JSON.stringify(slug)
+  });
+
+  const url = `https://${SANITY_PROJECT_ID}.api.sanity.io/v${SANITY_API_VERSION}/data/query/${SANITY_DATASET}?${params.toString()}`;
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(
+      `Sanity article request failed: ${response.status}`
+    );
+  }
+
+  const data = await response.json();
+
+  return data.result;
+}

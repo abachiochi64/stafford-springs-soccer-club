@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+      name="description"
+      content="Latest news and updates from the Stafford Springs Soccer Club."
+    >
+
+    <title>Club News | Stafford Springs Soccer Club</title>
+
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/global.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/pages.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+  </head>
+
+  <body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <!-- Club identity -->
+      <a
+        class="site-logo"
+        href="../../index.html"
+        aria-label="Stafford Springs Soccer Club home"
+      >
+        <img
+          class="site-logo__image"
+          src="../../assets/logos/SSSC new logo.png"
+          alt=""
+          width="72"
+          height="72"
+        >
+
+        <span class="site-logo__text">
+          <span class="site-logo__name">Stafford Springs</span>
+          <span class="site-logo__subtitle">Soccer Club</span>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Open navigation menu"
+      >
+        <span class="nav-toggle__line"></span>
+        <span class="nav-toggle__line"></span>
+        <span class="nav-toggle__line"></span>
+      </button>
+
+      <nav
+        class="primary-nav"
+        id="primary-navigation"
+        aria-label="Primary navigation"
+      >
+        <ul class="primary-nav__list">
+          <li class="primary-nav__item">
+            <a
+              class="primary-nav__link"
+              href="../../index.html"
+            >
+              Home
+            </a>
+          </li>
+
+          <li class="primary-nav__item">
+              <a href="../registration-fall-2026.html"
+              class="primary-nav__link primary-nav__link--registration">
+                PlayMetrics Registration
+              </a>
+          </li>
+
+          <!-- Registration Info dropdown -->
+          <li class="primary-nav__item primary-nav__item--dropdown">
+            <button
+              class="primary-nav__dropdown-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="registration-dropdown"
+            >
+              Registration Info
+
+              <span
+                class="primary-nav__dropdown-icon"
+                aria-hidden="true"
+              ></span>
+            </button>
+
+            <ul
+              class="dropdown-menu"
+              id="registration-dropdown"
+            >
+
+              <li>
+                <a href="../registration-info/codes-of-conduct.html">
+                  Codes of Conduct
+                </a>
+              </li>
+
+              <li>
+                <a href="../registration-info/travel-uniforms-apparel.html">
+                  Travel Uniforms &amp; SSSC Apparel
+                </a>
+              </li>
+
+              <li>
+                <a href="../registration-info/recreational-faqs.html">
+                  Recreational FAQs
+                </a>
+              </li>
+
+              <li>
+                <a href="../registration-info/available-programs.html">
+                  Available Programs
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- SSSC News dropdown -->
+          <li class="primary-nav__item primary-nav__item--dropdown">
+            <button
+              class="primary-nav__dropdown-button primary-nav__dropdown-button--active"
+              type="button"
+              aria-expanded="false"
+              aria-controls="news-dropdown"
+            >
+              SSSC News
+
+              <span
+                class="primary-nav__dropdown-icon"
+                aria-hidden="true"
+              ></span>
+            </button>
+
+            <ul
+              class="dropdown-menu"
+              id="news-dropdown"
+            >
+            <li>
+                <a href="./all-news.html">
+                    Club News
+                    </a>
+            </li>
+            
+              <li>
+                <a href="../news/newsletter.html">
+                  SSSC Newsletter
+                </a>
+              </li>
+
+              <li>
+                <a href="../news/travel-team-schedules.html">
+                  Travel Team Schedules
+                </a>
+              </li>
+
+              <li>
+                <a href="../news/intramurals-minikickers.html">
+                  Intramurals &amp; Minikickers
+                </a>
+              </li>
+
+              <li>
+                <a href="../news/stafford-recreation.html">
+                  Stafford Recreation
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="primary-nav__item">
+            <a
+              class="primary-nav__link"
+              href="../how-to-volunteer.html"
+            >
+              How to Volunteer
+            </a>
+          </li>
+
+          <li class="primary-nav__item">
+            <a
+              class="primary-nav__link"
+              href="../fanwear.html"
+            >
+              SSSC Fanwear
+            </a>
+          </li>
+
+          <!-- About dropdown -->
+          <li class="primary-nav__item primary-nav__item--dropdown">
+            <button
+              class="primary-nav__dropdown-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="about-dropdown"
+            >
+              About Us
+
+              <span
+                class="primary-nav__dropdown-icon"
+                aria-hidden="true"
+              ></span>
+            </button>
+
+            <ul
+              class="dropdown-menu"
+              id="about-dropdown"
+            >
+
+              <li>
+                <a href="../about/scholarships.html">
+                  Scholarships
+                </a>
+              </li>
+
+              <li>
+                <a href="../about/bylaws.html">
+                  Bylaws
+                </a>
+              </li>
+
+              <li>
+                <a href="../about/contact.html">
+                  Contact
+                </a>
+              </li>
+
+              <li>
+                <a href="../about/locations.html">
+                  Locations
+                </a>
+              </li>
+
+            </ul>
+          </li>
+        </ul>
+
+        <div class="primary-nav__actions">
+          <a
+            href="../registration-fall-2026.html"
+            class="button button--primary button--small nav__register"
+          >
+            Register
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <p class="page-hero__eyebrow">SSSC News</p>
+        <h1 class="page-hero__title">Club News</h1>
+      </div>
+    </section>
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <div class="container">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item">
+            <a href="../../index.html">Home</a>
+          </li>
+
+          <li class="breadcrumbs__item" aria-hidden="true">
+            /
+          </li>
+
+          <li class="breadcrumbs__item">
+            <a href="./index.html">SSSC News</a>
+          </li>
+
+          <li class="breadcrumbs__item" aria-hidden="true">
+            /
+          </li>
+
+          <li class="breadcrumbs__item" aria-current="page">
+            Club News
+          </li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="page-section all-news">
+      <div class="container">
+        <div class="all-news__intro">
+          <h2>Latest Club Updates</h2>
+
+          <p>
+            Stay up to date with the latest announcements,
+            registration information, events, and news from
+            Stafford Springs Soccer Club.
+          </p>
+        </div>
+
+        <div
+          class="all-news__list"
+          id="all-news-list"
+          aria-live="polite"
+        >
+          <!-- News articles are generated by JavaScript. -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__main">
+        <!-- Club information -->
+        <div class="site-footer__brand">
+          <a
+            class="site-footer__logo"
+            href="../../index.html"
+            aria-label="Stafford Springs Soccer Club home"
+          >
+            <img
+              src="../../assets/logos/SSSC new logo.png"
+              alt=""
+              width="72"
+              height="72"
+            >
+
+            <span>Stafford Springs Soccer Club</span>
+          </a>
+
+          <img
+              src="../../assets/images/homepage/ct-stafford-map.png"
+              alt="Map showing Stafford, Connecticut"
+              class="footer__map"
+            >
+        </div>
+
+        <!-- Quick links -->
+        <div class="site-footer__section">
+          <h2 class="site-footer__heading">
+            Quick Links
+          </h2>
+
+          <ul class="site-footer__links">
+            <li>
+              <a href="../registration-fall-2026.html">
+                PlayMetrics Registration
+              </a>
+            </li>
+
+            <li>
+              <a href="../how-to-volunteer.html">
+                How to Volunteer
+              </a>
+            </li>
+
+            <li>
+              <a href="../fanwear.html">
+                SSSC Fanwear
+              </a>
+            </li>
+
+            <li>
+              <a href="../news/index.html">
+                SSSC News
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Club information links -->
+        <div class="site-footer__section">
+          <h2 class="site-footer__heading">
+            Club Info
+          </h2>
+
+          <ul class="site-footer__links">
+            <li>
+              <a href="../about/index.html">
+                About Us
+              </a>
+            </li>
+
+            <li>
+              <a href="../about/contact.html">
+                Contact Info
+              </a>
+            </li>
+
+            <li>
+              <a href="../about/locations.html">
+                Locations
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Social and contact links -->
+        <div class="site-footer__section">
+          <h2 class="site-footer__heading">
+            Connect
+          </h2>
+
+          <ul class="site-footer__links">
+            <li>
+              <a
+                href="https://www.facebook.com/profile.php?id=100064420040140&ref=embed_page#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Facebook
+                <span class="visually-hidden">
+                  Opens the Stafford Springs Soccer Club Facebook page
+                </span>
+              </a>
+            </li>
+
+            <li>
+              <a href="../about/contact.html">
+                Contact the Club
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom footer -->
+      <div class="site-footer__bottom">
+        <p>
+          &copy;
+          <span id="current-year">2026</span>
+          Stafford Springs Soccer Club. All rights reserved.
+        </p>
+
+        <ul class="site-footer__legal">
+          <li>
+            <div class="footer__legal-links">
+              <a href="../privacy-policy.html">
+                Privacy Policy
+              </a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../../js/sanity.js" defer></script>
+    <script src="../../js/all-news.js" defer></script>
+
+  </body>
+</html>

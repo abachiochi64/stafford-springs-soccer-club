@@ -234,6 +234,7 @@
 @media (max-width: 850px) {
   .event-slide {
     grid-template-columns: 1fr;
+    min-height: 0;
   }
 
   .event-slide__media {
@@ -241,11 +242,14 @@
     min-height: 0;
   }
 
+  .event-slide__media img {
+    padding: var(--space-md);
+  }
+
   .event-slide__content {
     padding: var(--space-xl);
   }
 }
-
 
 @media (max-width: 480px) {
   .event-slide__content {
@@ -681,4 +685,62 @@
     width: 100%;
   }
 }
+
+
+/* ==================================================
+   RESPONSIVE ALL NEWS PAGE
+   ================================================== */
+
+@media (max-width: 700px) {
+  .news-list-item {
+    grid-template-columns: 1fr;
+  }
+
+  .news-list-item__media {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+
+  .news-list-item__content {
+    padding: var(--space-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .news-list-item__content {
+    padding: var(--space-md);
+  }
+
+  .news-list-item__media img {
+    padding: var(--space-sm);
+  }
+}
+
+
+/* ==================================================
+   RESPONSIVE NEWS ARTICLE
+   ================================================== */
+
+@media (max-width: 700px) {
+  .news-article__media img {
+    max-height: 18rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .news-article__media img {
+    max-height: 14rem;
+    padding: var(--space-sm);
+  }
+
+  .rich-text {
+    line-height: 1.7;
+  }
+
+  .news-article__footer .button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 

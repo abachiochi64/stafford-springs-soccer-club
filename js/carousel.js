@@ -1,7 +1,9 @@
+
 "use strict";
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   const track = document.querySelector("#event-carousel-track");
+
   const indicatorsContainer = document.querySelector(
     "#event-carousel-indicators"
   );
@@ -18,14 +20,32 @@ document.addEventListener("DOMContentLoaded", () => {
     !track ||
     !indicatorsContainer ||
     !previousButton ||
-    !nextButton ||
-    typeof events === "undefined" ||
-    events.length === 0
+    !nextButton
   ) {
     return;
   }
 
+  let events = [];
   let currentSlide = 0;
+
+  /**
+   * Format Sanity's YYYY-MM-DD dates for display.
+   */
+  const formatEventDate = (dateString) => {
+    if (!dateString) return "Date TBA";
+
+    const date = new Date(`${dateString}T12:00:00`);
+
+    if (Number.isNaN(date.getTime())) {
+      return "Date TBA";
+    }
+
+    return date.toLocaleDateString("en-US", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    });
+  };
 
   /**
    * Create one event slide from an event object.
@@ -40,41 +60,16 @@ document.addEventListener("DOMContentLoaded", () => {
       `${index + 1} of ${events.length}`
     );
 
-    article.innerHTML = `
-      <div class="event-slide__media">
-        <img
-          src="${event.image}"
-          alt=""
-        >
-      </div>
-
-      <div class="event-slide__content">
-        <p class="event-slide__category">
-          ${event.category}
-        </p>
-
-        <h3 class="event-slide__title">
-          ${event.title}
-        </h3>
-
-        <div class="event-slide__meta">
-          <span>
-            <strong>Date:</strong> ${event.date}
-          </span>
-
-          <span>
-            <strong>Time:</strong> ${event.time}
-          </span>
-
-          <span>
-            <strong>Location:</strong> ${event.location}
-          </span>
+    const imageHTML = event.image
+      ? `
+        <div class="event-slide__media">
+          <img src="${event.image}" alt="">
         </div>
+      `
+      : "";
 
-        <p class="event-slide__description">
-          ${event.description}
-        </p>
-
+    const linkHTML = event.link
+      ? `
         <div>
           <a
             class="button button--secondary"
@@ -83,6 +78,43 @@ document.addEventListener("DOMContentLoaded", () => {
             More Details
           </a>
         </div>
+      `
+      : "";
+
+    article.innerHTML = `
+      ${imageHTML}
+
+      <div class="event-slide__content">
+        <p class="event-slide__category">
+          ${event.category || "Club Event"}
+        </p>
+
+        <h3 class="event-slide__title">
+          ${event.title || "Untitled Event"}
+        </h3>
+
+        <div class="event-slide__meta">
+          <span>
+            <strong>Date:</strong>
+            ${formatEventDate(event.date)}
+          </span>
+
+          <span>
+            <strong>Time:</strong>
+            ${event.time || "Time TBA"}
+          </span>
+
+          <span>
+            <strong>Location:</strong>
+            ${event.location || "Location TBA"}
+          </span>
+        </div>
+
+        <p class="event-slide__description">
+          ${event.description || ""}
+        </p>
+
+        ${linkHTML}
       </div>
     `;
 
@@ -114,6 +146,9 @@ document.addEventListener("DOMContentLoaded", () => {
    * Render all event slides and indicators.
    */
   const renderCarousel = () => {
+    track.innerHTML = "";
+    indicatorsContainer.innerHTML = "";
+
     events.forEach((event, index) => {
       track.append(createEventSlide(event, index));
 
@@ -161,7 +196,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /**
    * Move to the previous event.
-   * Wrap back to the final slide when needed.
    */
   const showPreviousSlide = () => {
     const previousIndex =
@@ -174,7 +208,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /**
    * Move to the next event.
-   * Wrap back to the first slide when needed.
    */
   const showNextSlide = () => {
     const nextIndex =
@@ -184,6 +217,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
     goToSlide(nextIndex);
   };
+
+  let autoScrollInterval;
+
+  const carousel = track.closest(".event-carousel");
+
+  const startAutoScroll = () => {
+    stopAutoScroll();
+
+    if (
+      events.length <= 1 ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      carousel.matches(":hover") ||
+      carousel.contains(document.activeElement)
+    ) {
+      return;
+    }
+
+    autoScrollInterval = setInterval(showNextSlide, 5000);
+  };
+
+  const stopAutoScroll = () => {
+    clearInterval(autoScrollInterval);
+  };
+
+  carousel.addEventListener("mouseenter", stopAutoScroll);
+  carousel.addEventListener("mouseleave", startAutoScroll);
+
+  carousel.addEventListener("focusin", stopAutoScroll);
+  carousel.addEventListener("focusout", (event) => {
+    if (!carousel.contains(event.relatedTarget)) {
+      startAutoScroll();
+    }
+  });
 
   previousButton.addEventListener(
     "click",
@@ -195,6 +261,36 @@ document.addEventListener("DOMContentLoaded", () => {
     showNextSlide
   );
 
-  renderCarousel();
-  goToSlide(0);
+  /**
+   * Fetch events from Sanity and initialize the carousel.
+   */
+  try {
+    track.textContent = "Loading upcoming events...";
+
+    events = await getSanityEvents();
+
+    if (!events.length) {
+      track.textContent = "No upcoming events at this time.";
+      previousButton.disabled = true;
+      nextButton.disabled = true;
+      return;
+    }
+
+    renderCarousel();
+    goToSlide(0);
+
+    previousButton.disabled = events.length <= 1;
+    nextButton.disabled = events.length <= 1;
+
+    startAutoScroll();
+
+  } catch (error) {
+    console.error("Failed to load Sanity events:", error);
+
+    track.textContent =
+      "Upcoming events are temporarily unavailable.";
+
+    previousButton.disabled = true;
+    nextButton.disabled = true;
+  }
 });
