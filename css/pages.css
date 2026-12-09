@@ -299,8 +299,8 @@
 
 .home-updates__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(18rem, 0.8fr);
-  gap: var(--space-2xl);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-xl);
   align-items: start;
 }
 
@@ -343,6 +343,22 @@
   margin-bottom: var(--space-sm);
   color: var(--color-text-light);
   font-size: 0.825rem;
+}
+
+.news-card .card__content {
+  padding: var(--space-lg);
+}
+
+.news-card .card__description {
+  margin-bottom: var(--space-md);
+}
+
+.news-card .card__footer {
+  margin-top: 0;
+}
+
+.news-card .card__title {
+  overflow-wrap: anywhere;
 }
 
 /* ==================================================
@@ -514,6 +530,22 @@
 /* LIMITED */
 .field-status-item__badge--limited {
   background-color: var(--color-warning);
+}
+
+/* UNKNOWN */
+.field-status-item__badge--unknown {
+  background-color: var(--color-text-light);
+}
+
+
+/* FIELD STATUS LOADING AND ERROR MESSAGES */
+.field-status-panel__message {
+  padding: var(--space-xl);
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: center;
 }
 
 /* ==================================================

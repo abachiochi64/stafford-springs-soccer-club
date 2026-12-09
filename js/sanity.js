@@ -89,3 +89,33 @@ async function getSanityArticle(slug) {
 
   return data.result;
 }
+
+
+
+async function getSanityFieldStatuses() {
+  const query = `*[_type == "fieldStatus"] 
+    | order(displayOrder asc, name asc) {
+      _id,
+      name,
+      status,
+      message,
+      displayOrder,
+      _updatedAt
+    }`;
+
+  const url = `https://${SANITY_PROJECT_ID}.api.sanity.io/v${SANITY_API_VERSION}/data/query/${SANITY_DATASET}?query=${encodeURIComponent(query)}`;
+
+  const response = await fetch(url, {
+    cache: "no-store"
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      `Sanity field status request failed: ${response.status}`
+    );
+  }
+
+  const data = await response.json();
+
+  return data.result;
+}
