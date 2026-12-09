@@ -1204,6 +1204,31 @@
   margin-bottom: var(--space-md);
 }
 
+/* ==================================================
+   NEWSLETTER LOADING AND ERROR STATES
+   ================================================== */
+
+.newsletter-page__status {
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  color: var(--color-text-light);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+
+/* ==================================================
+   NEWSLETTER VISIBILITY
+   ================================================== */
+
+.newsletter-current[hidden],
+.newsletter-current__subtitle[hidden],
+.newsletter-archive[hidden],
+.newsletter-page__status[hidden] {
+  display: none;
+}
+
 
 /* ==================================================
    STAFFORD RECREATION PAGE
