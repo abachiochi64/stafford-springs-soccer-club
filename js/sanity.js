@@ -146,3 +146,34 @@ async function getSanityNewsletters() {
 
   return data.result;
 }
+
+
+
+async function getSanityAlerts() {
+  const query = `*[_type == "websiteAlert" && enabled == true]
+    | order(_createdAt desc) {
+      _id,
+      message,
+      alertType,
+      startsAt,
+      endsAt,
+      linkText,
+      linkUrl
+    }`;
+
+  const url = `https://${SANITY_PROJECT_ID}.api.sanity.io/v${SANITY_API_VERSION}/data/query/${SANITY_DATASET}?query=${encodeURIComponent(query)}`;
+
+  const response = await fetch(url, {
+    cache: "no-store"
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      `Sanity alerts request failed: ${response.status}`
+    );
+  }
+
+  const data = await response.json();
+
+  return data.result;
+}

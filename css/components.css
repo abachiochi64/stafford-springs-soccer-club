@@ -885,3 +885,74 @@
 }
 
 
+
+/* ==================================================
+   WEBSITE ALERTS
+   ================================================== */
+
+.website-alerts[hidden] {
+  display: none;
+}
+
+.website-alert {
+  padding-block: var(--space-md);
+  text-align: center;
+}
+
+.website-alert__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.website-alert__label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.website-alert__message {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.website-alert__link {
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.website-alert__link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.website-alert__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+
+/* Alert variations */
+
+.website-alert--info {
+  background-color: #185c96;
+  color: #ffffff;
+}
+
+.website-alert--warning {
+  background-color: #f5d477;
+  color: #493500;
+}
+
+.website-alert--urgent {
+  background-color: #b4232c;
+  color: #ffffff;
+}

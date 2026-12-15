@@ -1,5 +1,60 @@
 "use strict";
 
+
+// Locate the shared JavaScript directory.
+const sharedScriptDirectory = new URL(
+  ".",
+  document.currentScript.src
+);
+
+/**
+ * Load an external JavaScript file.
+ */
+function loadSharedScript(filename) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+
+    script.src = new URL(
+      filename,
+      sharedScriptDirectory
+    ).href;
+
+    script.onload = resolve;
+    script.onerror = reject;
+
+    document.head.append(script);
+  });
+}
+
+/**
+ * Initialize the site-wide alert system.
+ */
+async function loadWebsiteAlerts() {
+  try {
+    if (typeof getSanityAlerts !== "function") {
+      await loadSharedScript("sanity.js");
+    }
+
+    await loadSharedScript("website-alerts.js");
+
+  } catch (error) {
+    console.error(
+      "Failed to initialize website alerts:",
+      error
+    );
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    loadWebsiteAlerts
+  );
+} else {
+  loadWebsiteAlerts();
+}
+
+
 document.addEventListener("DOMContentLoaded", () => {
   const navToggle = document.querySelector(".nav-toggle");
   const primaryNav = document.querySelector(".primary-nav");
