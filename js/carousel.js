@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       event.title || "Untitled Event";
 
     content.querySelector(".event-date").textContent =
-      formatEventDate(event.date);
+      formatDisplayDate(event.date, "Date TBA");
 
     content.querySelector(".event-time").textContent =
       event.time || "Time TBA";

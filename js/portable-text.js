@@ -41,7 +41,11 @@ function renderPortableTextSpans(block, element) {
             (item) => item._key === mark
           );
 
-          if (definition?._type === "link") {
+          if (
+            definition?._type === "link" &&
+            typeof definition.href === "string" &&
+            definition.href.trim()
+          ) {
             try {
               const url = new URL(
                 definition.href,
@@ -88,7 +92,7 @@ function renderPortableText(blocks, container) {
   const headingStyles = {
     h1: "h3",
     h2: "h3",
-    h3: "h4",
+    h3: "h3",
     h4: "h5",
     h5: "h6",
     h6: "h6",
@@ -130,7 +134,9 @@ function renderPortableText(blocks, container) {
     currentListType = null;
 
     // Render paragraphs, headings and quotations.
-    const tag = headingStyles[block.style] || "p";
+    const tag = Object.hasOwn(headingStyles, block.style)
+    ? headingStyles[block.style]
+    : "p";
 
     const element = document.createElement(tag);
 

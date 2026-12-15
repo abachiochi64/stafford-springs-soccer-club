@@ -51,14 +51,19 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const image = article.querySelector("img");
 
-    image.src =
-      newsItem.image ||
-      "../../assets/logos/sssc-logo.png";
+    const fallbackImage =
+    "../../assets/logos/sssc-logo.png";
 
-    image.alt =
-      newsItem.image
-        ? newsItem.imageAlt || ""
-        : "Stafford Springs Soccer Club logo";
+    image.addEventListener("error", () => {
+    image.src = fallbackImage;
+    image.alt = "Stafford Springs Soccer Club logo";
+    }, { once: true });
+
+    image.alt = newsItem.image
+    ? newsItem.imageAlt || ""
+    : "Stafford Springs Soccer Club logo";
+
+    image.src = newsItem.image || fallbackImage;
 
     article.querySelector(".news-list-item__category").textContent =
       newsItem.category || "Club News";
@@ -70,7 +75,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     dateElement.dateTime = newsItem.publishedAt;
 
     dateElement.textContent =
-      formatNewsDate(newsItem.publishedAt);
+      formatDisplayDate(newsItem.publishedAt);
 
     article.querySelector(".news-list-item__title").textContent =
       newsItem.title;

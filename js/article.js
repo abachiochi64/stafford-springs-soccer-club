@@ -70,18 +70,25 @@ document.addEventListener("DOMContentLoaded", async () => {
     dateElement.dateTime = article.publishedAt;
 
     dateElement.textContent =
-      formatArticleDate(article.publishedAt);
+      formatDisplayDate(article.publishedAt);
 
     /**
      * Display the article image if available.
      */
     if (article.image) {
-      const image = document.querySelector("#article-image");
+    const image = document.querySelector("#article-image");
 
-      image.src = article.image;
-      image.alt = article.imageAlt || "";
+    const media = document.querySelector("#article-media");
 
-      document.querySelector("#article-media").hidden = false;
+    image.addEventListener("error", () => {
+        media.hidden = true;
+    }, { once: true });
+
+    image.alt = article.imageAlt || "";
+
+    media.hidden = false;
+
+    image.src = article.image;
     }
 
     /**

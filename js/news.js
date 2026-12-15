@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const dateElement = article.querySelector(".news-card__date");
 
     dateElement.dateTime = newsItem.publishedAt;
-    dateElement.textContent = formatNewsDate(newsItem.publishedAt);
+    dateElement.textContent = formatDisplayDate(newsItem.publishedAt);
 
     article.querySelector(".card__title").textContent =
       newsItem.title;
