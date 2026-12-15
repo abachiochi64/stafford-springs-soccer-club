@@ -50,6 +50,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   /**
    * Create one event slide from an event object.
    */
+
   const createEventSlide = (event, index) => {
     const article = document.createElement("article");
 
@@ -60,66 +61,106 @@ document.addEventListener("DOMContentLoaded", async () => {
       `${index + 1} of ${events.length}`
     );
 
-    const imageHTML = event.image
-      ? `
-        <div class="event-slide__media">
-          <img src="${event.image}" alt="">
-        </div>
-      `
-      : "";
+    // Create the event image.
+    if (event.image) {
+      const media = document.createElement("div");
+      media.className = "event-slide__media";
 
-    const linkHTML = event.link
-      ? `
-        <div>
-          <a
-            class="button button--secondary"
-            href="${event.link}"
-          >
-            More Details
-          </a>
-        </div>
-      `
-      : "";
+      const image = document.createElement("img");
+      image.src = event.image;
+      image.alt = "";
 
-    article.innerHTML = `
-      ${imageHTML}
+      media.append(image);
+      article.append(media);
+    }
 
-      <div class="event-slide__content">
-        <p class="event-slide__category">
-          ${event.category || "Club Event"}
-        </p>
+    // Create the content structure.
+    const content = document.createElement("div");
+    content.className = "event-slide__content";
 
-        <h3 class="event-slide__title">
-          ${event.title || "Untitled Event"}
-        </h3>
+    content.innerHTML = `
+      <p class="event-slide__category"></p>
 
-        <div class="event-slide__meta">
-          <span>
-            <strong>Date:</strong>
-            ${formatEventDate(event.date)}
-          </span>
+      <h3 class="event-slide__title"></h3>
 
-          <span>
-            <strong>Time:</strong>
-            ${event.time || "Time TBA"}
-          </span>
+      <div class="event-slide__meta">
+        <span>
+          <strong>Date:</strong>
+          <span class="event-date"></span>
+        </span>
 
-          <span>
-            <strong>Location:</strong>
-            ${event.location || "Location TBA"}
-          </span>
-        </div>
+        <span>
+          <strong>Time:</strong>
+          <span class="event-time"></span>
+        </span>
 
-        <p class="event-slide__description">
-          ${event.description || ""}
-        </p>
-
-        ${linkHTML}
+        <span>
+          <strong>Location:</strong>
+          <span class="event-location"></span>
+        </span>
       </div>
+
+      <p class="event-slide__description"></p>
     `;
+
+    // Safely insert the CMS content.
+    const category = content.querySelector(
+      ".event-slide__category"
+    );
+
+    category.textContent = event.category || "Club Event";
+
+    content.querySelector(".event-slide__title").textContent =
+      event.title || "Untitled Event";
+
+    content.querySelector(".event-date").textContent =
+      formatEventDate(event.date);
+
+    content.querySelector(".event-time").textContent =
+      event.time || "Time TBA";
+
+    content.querySelector(".event-location").textContent =
+      event.location || "Location TBA";
+
+    content.querySelector(".event-slide__description").textContent =
+      event.description || "";
+
+    // Add a label if the event has already passed.
+    if (event.isPast) {
+      const status = document.createElement("span");
+
+      status.className = "event-slide__status";
+      status.textContent = "Past Event";
+
+      category.append(status);
+    }
+
+    // Create the optional event link.
+    if (event.link) {
+      try {
+        const url = new URL(event.link, window.location.origin);
+
+        if (["https:", "http:"].includes(url.protocol)) {
+          const linkContainer = document.createElement("div");
+          const link = document.createElement("a");
+
+          link.className = "button button--secondary";
+          link.href = url.href;
+          link.textContent = "More Details";
+
+          linkContainer.append(link);
+          content.append(linkContainer);
+        }
+      } catch (error) {
+        console.warn("Invalid event link:", event.link);
+      }
+    }
+
+    article.append(content);
 
     return article;
   };
+
 
   /**
    * Create the small navigation indicator for each slide.
@@ -265,12 +306,12 @@ document.addEventListener("DOMContentLoaded", async () => {
    * Fetch events from Sanity and initialize the carousel.
    */
   try {
-    track.textContent = "Loading upcoming events...";
+    track.textContent = "Loading club events...";
 
     events = await getSanityEvents();
 
     if (!events.length) {
-      track.textContent = "No upcoming events at this time.";
+      track.textContent = "No club events at this time.";
       previousButton.disabled = true;
       nextButton.disabled = true;
       return;
@@ -288,7 +329,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     console.error("Failed to load Sanity events:", error);
 
     track.textContent =
-      "Upcoming events are temporarily unavailable.";
+      "Club events are temporarily unavailable.";
 
     previousButton.disabled = true;
     nextButton.disabled = true;

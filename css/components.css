@@ -414,6 +414,19 @@
     box-shadow var(--transition-normal);
 }
 
+.event-slide__status {
+  display: inline-block;
+  margin-left: var(--space-sm);
+  padding: 4px 10px;
+  border-radius: 4px;
+  background-color: #e5e7eb;
+  color: #4b5563;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
 
 /*
   Only applies hover movement on devices that actually

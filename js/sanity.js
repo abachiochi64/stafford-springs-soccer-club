@@ -5,8 +5,9 @@ const SANITY_PROJECT_ID = "ax4vaofv";
 const SANITY_DATASET = "production";
 const SANITY_API_VERSION = "2026-01-01";
 
+
 async function getSanityEvents() {
-  const query = `*[_type == "event"] | order(date asc) {
+  const query = `*[_type == "event"] {
     title,
     category,
     date,
@@ -27,8 +28,37 @@ async function getSanityEvents() {
 
   const data = await response.json();
 
-  return data.result;
+  // Get today's date in Connecticut.
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+
+  // Identify whether each event has already passed.
+  const events = data.result.map((event) => ({
+    ...event,
+    isPast: event.date ? event.date < today : false,
+  }));
+
+  // Separate upcoming and past events.
+  const upcomingEvents = events
+    .filter((event) => !event.isPast)
+    .sort((a, b) =>
+      (a.date || "9999-12-31").localeCompare(
+        b.date || "9999-12-31"
+      )
+    );
+
+  const pastEvents = events
+    .filter((event) => event.isPast)
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+  // Upcoming events first, followed by recent past events.
+  return [...upcomingEvents, ...pastEvents];
 }
+
 
 
 
