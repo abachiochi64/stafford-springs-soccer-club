@@ -29,6 +29,7 @@ function initWebsiteAlerts() {
 
   let alerts = [];
   let previousRender = "";
+  let isRefreshing = false;
 
   /**
    * Check whether an alert is currently active.
@@ -142,28 +143,53 @@ function initWebsiteAlerts() {
     alertContainer.hidden = activeAlerts.length === 0;
   };
 
-  /**
-   * Retrieve the latest alerts from Sanity.
-   */
-  const refreshAlerts = async () => {
-    try {
-      alerts = await getSanityAlerts();
 
-      renderAlerts();
+/**
+ * Retrieve the latest alerts from Sanity.
+ */
+const refreshAlerts = async () => {
+  // Avoid requests in hidden tabs or overlapping requests.
+  if (document.hidden || isRefreshing) return;
 
-    } catch (error) {
-      console.error("Failed to load website alerts:", error);
-    }
-  };
+  isRefreshing = true;
 
-  // Retrieve alerts when the page loads.
-  refreshAlerts();
+  try {
+    alerts = await getSanityAlerts();
 
-  // Check Sanity for new or updated alerts every 60 seconds.
-  setInterval(refreshAlerts, 60000);
+    renderAlerts();
 
-  // Check scheduling and expiration every 5 seconds.
-  setInterval(renderAlerts, 5000);
+  } catch (error) {
+    console.error(
+      "Failed to load website alerts:",
+      error
+    );
+
+  } finally {
+    isRefreshing = false;
+  }
+};
+
+// Retrieve alerts when the page loads.
+refreshAlerts();
+
+// Check for updated alerts every 60 seconds.
+setInterval(refreshAlerts, 60000);
+
+// Check scheduling and expiration every 5 seconds.
+setInterval(() => {
+  if (!document.hidden) {
+    renderAlerts();
+  }
+}, 5000);
+
+// Refresh immediately when the visitor returns to the tab.
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    renderAlerts();
+    refreshAlerts();
+  }
+});
+
 }
 
 if (document.readyState === "loading") {

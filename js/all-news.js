@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     image.src =
       newsItem.image ||
-      "../../assets/logos/SSSC new logo.png";
+      "../../assets/logos/sssc-logo.png";
 
     image.alt =
       newsItem.image
